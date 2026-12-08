@@ -2361,3 +2361,43 @@ A: Compare rectangles. Read the pill's box from the extension's shadow root,
 read every line box of the page's paragraphs, and check that none of them
 overlap. The capture script prints the result, so a bad layout fails loudly
 instead of slipping through.
+
+## Film: refuse to render any text that isn't real
+
+**What changed.** A new script, `video/scripts/check-text.mjs` (run it with
+`npm run check` inside `video/`), reads every piece of text in the film's
+source code. Any text of four words or more must be one of three things: a
+line from `video/src/copy.ts` (the film's own captions), an exact piece of a
+saved request or answer in `content/demo-outputs.json`, or a fixed label from
+the extension's own interface. The script also checks that every quote the
+answers claim is really in the passage, and that the "29 left today" count
+matches the saved quota. `npm run render` runs this check first and stops if
+it fails. The film's three example passages are no longer typed by hand: a
+small helper, `excerpt()`, cuts them out of the saved selection and throws an
+error if the words aren't there. The store captions and the source names
+("Shakespeare, Sonnet 73" and so on) moved into `copy.ts` so the check can
+find them.
+
+**Why.** The film promises "this is what the add-on really says". That is
+only true if no answer, quote or passage on screen was invented or edited.
+The check found one real slip on its first run: the poem line on screen had a
+curly apostrophe (’) where the saved selection has a straight one ('). Tiny,
+but it meant the screen didn't match the data.
+
+**What breaks without it.** Someone retypes a passage, fixes a "typo" in an
+answer, or makes up a caption that sounds like an answer, and the film starts
+showing words the product never produced. Nobody notices until a viewer does.
+
+**Interview questions**
+
+*Q: Why check the source code instead of the rendered video?*
+A: Reading text out of video frames needs OCR, which is slow and makes
+mistakes. The words on screen all come from string literals in the code or
+from the saved JSON. So checking the literals is exact, takes a second, and
+runs before every render.
+
+*Q: Why cut the passages out of the saved data instead of copying them?*
+A: A copy can drift from the original, as the curly apostrophe showed. A
+helper that looks the words up in the saved selection can't drift: if the
+data changes and the words are gone, the build fails with a clear message
+instead of quietly showing old text.

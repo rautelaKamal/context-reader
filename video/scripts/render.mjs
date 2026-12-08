@@ -1,10 +1,18 @@
-/** Renders every deliverable into out/. Run `npm run music` first so the soundtrack exists. */
+/**
+ * Renders every deliverable into out/. Run `npm run music` first so the soundtrack exists.
+ * Refuses to render unless `npm run check` passes. ONLY=Film,Vertical renders just those compositions.
+ */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
 
+// Every word on screen must trace to a saved answer, or nothing renders.
+try { execFileSync(process.execPath, ['scripts/check-text.mjs'], { stdio: 'inherit' }); }
+catch { console.error('Render aborted: `npm run check` failed.'); process.exit(1); }
+const ONLY = process.env.ONLY?.split(',').map((s) => s.trim()).filter(Boolean);
+
 if (!existsSync('public/music/track-108.wav')) throw new Error('No soundtrack. Run `npm run music` first.');
 mkdirSync('out/final', { recursive: true }); mkdirSync('out/exports', { recursive: true });
-const run = (...a) => { console.log('>', a.slice(0, 3).join(' ')); execFileSync('npx', ['remotion', ...a, '--log=error'], { stdio: 'inherit' }); };
+const run = (...a) => { if (ONLY && !ONLY.includes(a[2])) return; console.log('>', a.slice(0, 3).join(' ')); execFileSync('npx', ['remotion', ...a, '--log=error'], { stdio: 'inherit' }); };
 const R = 'src/index.ts';
 
 for (const [comp, file] of [['Film', 'film-16x9'], ['Vertical', 'film-9x16'], ['FilmHinglish', 'film-16x9-hinglish']])

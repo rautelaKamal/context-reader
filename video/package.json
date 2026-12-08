@@ -5,6 +5,7 @@
   "scripts": {
     "studio": "remotion studio",
     "music": "node scripts/music.mjs",
+    "check": "node scripts/check-text.mjs",
     "render": "node scripts/render.mjs",
     "stills": "node scripts/stills.mjs",
     "outputs": "node scripts/generate-outputs.mjs",

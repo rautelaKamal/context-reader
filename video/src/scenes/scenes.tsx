@@ -1,8 +1,8 @@
 import React, { useLayoutEffect, useRef, useState } from 'react';
 import { AbsoluteFill, useCurrentFrame } from 'remotion';
 import { C, SANS, SERIF } from '../theme';
-import { COPY, Lang } from '../copy';
-import { out, section } from '../data';
+import { COPY, Lang, STORE } from '../copy';
+import { excerpt, out, section } from '../data';
 import { Browser, Caption, Card, Cursor, IconTile, Mark, Pill, Serif, useSp, lerp } from '../components/ui';
 
 export type Props = { v: boolean; lang: Lang };
@@ -202,9 +202,9 @@ export const Answer: React.FC<Props & { sectionsShown?: number }> = ({ v, lang, 
 
 /* ---------- 5. any hard reading (16:9 only) ---------- */
 export const ANY = [
-  { id: 'poem', verse: true, source: "Bare ruin’d choirs, where late the sweet birds sang.", label: "Bare ruin'd choirs, where late the sweet birds sang.", kind: 'Shakespeare, Sonnet 73' },
-  { id: 'research', verse: false, source: 'It may be said that natural selection is daily and hourly scrutinising, throughout the world, every variation…', label: 'natural selection', kind: 'Darwin, On the Origin of Species' },
-  { id: 'legal', verse: false, source: '…the court must determine which of these conflicting rules governs the case.', label: null, kind: 'Marbury v. Madison, 1803' },
+  { id: 'poem', verse: true, source: excerpt('poem', 'Bare ruin', 'birds sang.'), label: "Bare ruin'd choirs, where late the sweet birds sang.", kind: STORE.sources.poem },
+  { id: 'research', verse: false, source: `${excerpt('research', 'It may be said', 'every variation')}…`, label: 'natural selection', kind: STORE.sources.research },
+  { id: 'legal', verse: false, source: `…${excerpt('legal', 'the court must determine', 'governs the case.')}`, label: null, kind: STORE.sources.legal },
 ];
 const SLOT = 66;
 export const AnyReading: React.FC<Props> = ({ lang }) => {

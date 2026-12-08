@@ -29,3 +29,16 @@ export const COPY = {
     search: 'Chrome Web Store par “ContextReader” search karo',
   },
 } satisfies Record<Lang, Record<string, string | string[]>>;
+
+/** Store and site text, English only: the screenshot captions, the one-line benefit, and where each film passage comes from. */
+export const STORE = {
+  shots: [
+    'Select any sentence. Click Explain.',
+    'Get what the writer actually means.',
+    'Poems, line by line.',
+    'Jargon in plain words.',
+    'Legal text in plain English.',
+  ],
+  benefit: 'Understand any hard sentence you read online.',
+  sources: { poem: 'Shakespeare, Sonnet 73', research: 'Darwin, On the Origin of Species', legal: 'Marbury v. Madison, 1803' },
+};

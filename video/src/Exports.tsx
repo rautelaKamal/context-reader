@@ -7,6 +7,7 @@ import { Card, IconTile, Mark, Pill, Serif } from './components/ui';
 import { ANY, Page } from './scenes/scenes';
 import { section } from './data';
 import { out } from './data';
+import { STORE } from './copy';
 
 /** The 16:9 film, silent, starting at film frame `from`, scaled into a smaller canvas (letterboxed in paper). */
 const FilmAt: React.FC<{ from: number; w: number; h: number }> = ({ from, w, h }) => {
@@ -34,13 +35,7 @@ const Loop: React.FC = () => {
  * page, pill and card filling the rest. Sized so body text stays readable when
  * the store shows the image at about 640px wide.
  */
-const SHOT_CAPTIONS = [
-  'Select any sentence. Click Explain.',
-  'Get what the writer actually means.',
-  'Poems, line by line.',
-  'Jargon in plain words.',
-  'Legal text in plain English.',
-];
+const SHOT_CAPTIONS = STORE.shots;
 const ShotCaption: React.FC<{ text: string }> = ({ text }) => (
   <div style={{ position: 'absolute', left: 64, top: 40, fontFamily: SANS, fontWeight: 800, fontSize: 50, letterSpacing: '-0.03em', color: C.ink, lineHeight: 1 }}>{text}</div>
 );
@@ -71,7 +66,7 @@ const StoreShot: React.FC<{ n: number }> = ({ n }) => {
 
 /** Promo tiles: brand first, little text, saturated ink ground, per the store's promo image advice. */
 const ED = out('editorial');
-const BENEFIT = 'Understand any hard sentence you read online.';
+const BENEFIT = STORE.benefit;
 const Benefit: React.FC<{ size: number }> = ({ size }) => (
   <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: size, color: '#D5D9E2', lineHeight: 1.3, letterSpacing: '-0.01em', textWrap: 'balance' }}>{BENEFIT}</div>
 );
@@ -138,7 +133,7 @@ const OgImage: React.FC = () => (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 22 }}>
       <IconTile size={132} />
       <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 88, letterSpacing: '-0.035em', color: C.ink, lineHeight: 1 }}>ContextReader</div>
-      <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 38, letterSpacing: '-0.02em', color: C.inkSoft }}>Understand any hard sentence you read online.</div>
+      <div style={{ fontFamily: SANS, fontWeight: 600, fontSize: 38, letterSpacing: '-0.02em', color: C.inkSoft }}>{STORE.benefit}</div>
       <div style={{ marginTop: 8, fontFamily: SANS, fontWeight: 800, fontSize: 40, letterSpacing: '-0.025em', color: C.ink }}>
         <Mark progress={1} edge={5}>A free Chrome add-on</Mark>
       </div>

@@ -17,6 +17,17 @@ export const out = (id: string): Output => {
   return o;
 };
 
+/**
+ * A run of a saved selection, from the first word given to the last, so a
+ * source line on screen can never drift from what was really sent.
+ */
+export const excerpt = (id: string, from: string, to: string): string => {
+  const s = out(id).request.selection;
+  const a = s.indexOf(from), b = a < 0 ? -1 : s.indexOf(to, a);
+  if (b < 0) throw new Error(`${id}: "${from} … ${to}" is not in the saved selection`);
+  return s.slice(a, b + to.length);
+};
+
 /** The real section, found by its heading, so a reorder can never mislabel one. */
 export const section = (id: string, label: string): Section => {
   const s = out(id).response.sections.find((x) => x.label === label);
