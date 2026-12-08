@@ -2451,3 +2451,33 @@ and let the rest scroll past on purpose.
 A: The cut points are the one source of truth. When a scene moves, every
 script that picks a frame (thumbnails, review stills) moves with it. Hard-
 coded numbers silently point at the wrong moment after the next re-cut.
+
+## Film: publish the re-cut on the site
+
+**What changed.** `public/media/film-16x9.mp4` (38.9 s) and
+`public/media/film-9x16.mp4` (26.1 s) are the new renders. The site's button
+said "Watch the 35-second film"; it now says "Watch the film, under 40
+seconds", because a phone held upright gets the 26 s cut and everything else
+the 39 s one, and the button is drawn before the page knows which. The dialog's
+label for screen readers gives the exact length of the cut that opens. The
+film README lists the new lengths and the `npm run check` step.
+
+**Why.** A label that names the wrong length is a small broken promise on the
+first screen of the site.
+
+**What breaks without it.** The site keeps playing the old film, or plays the
+new one under a label that is wrong for both cuts.
+
+**Interview questions**
+
+*Q: Why not put the exact length on the button?*
+A: The site picks the cut when the button is clicked, from the device's
+pointer and orientation. Before that it can't know which film will play, and
+a page rendered on the server can't ask. "Under 40 seconds" is true for both;
+the exact number goes on the dialog, which exists only after the choice.
+
+*Q: Videos are big binary files. Why commit them instead of hosting them elsewhere?*
+A: They're small (about 5 MB and 3 MB) and the site serves them as static
+files, so they deploy with the code and can't drift out of sync with it. Free
+hosting tiers also cap bandwidth for external video. If the files grew much
+larger, Git LFS or a separate media host would be the better choice.
