@@ -2512,3 +2512,32 @@ A: Measure both, then watch both. Numbers like words per second tell you what
 a viewer can read; they don't tell you whether the film feels good. When the
 person who owns the product prefers the faster cut, keep it and fix only the
 things that are actually wrong, such as text that does not match the product.
+
+## Film: publish the earlier cut with the apostrophe fixed
+
+**What changed.** `public/media/film-16x9.mp4` (35.5 s) and
+`public/media/film-9x16.mp4` (20.6 s) are re-rendered from the earlier cut.
+Timing, music and layout are the same as before. The one visible change is the
+poem line: it showed a curly apostrophe (’) in "ruin'd", but the saved
+selection the answer was made from has a straight one ('). The film now cuts
+that line out of the saved selection, so the two match.
+
+**Why.** The film's promise is that every answer on screen is a real answer to
+the text on screen. A single character that differs is small, but it means the
+text on screen is not exactly the text that was sent.
+
+**What breaks without it.** The site keeps a film whose poem line does not
+match its own saved request, and `npm run check` would flag the old source if
+anyone rebuilt it.
+
+**Interview questions**
+
+*Q: Why does a curly versus straight apostrophe matter to a program?*
+A: To a person they look alike, but they are different characters (U+2019 and
+U+0027). String comparison, search and quote matching treat them as different
+text, so a check that a quote appears in a passage fails on one character.
+
+*Q: Why re-render the whole film for one character?*
+A: A video is pixels, not text, so you can't edit one letter in it. Rendering
+from code is cheap and repeatable, and the check runs first, so the new file is
+known to match the saved answers.
