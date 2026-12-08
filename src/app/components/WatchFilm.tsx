@@ -38,9 +38,9 @@ export function WatchFilm() {
   return (
     <>
       <button ref={button} type="button" className="watch" onClick={open} aria-haspopup="dialog">
-        <span aria-hidden="true">▶</span> Watch the film, under 40 seconds
+        <span aria-hidden="true">▶</span> Watch the 35-second film
       </button>
-      <dialog ref={dialog} className={tall ? 'film-dialog tall' : 'film-dialog'} aria-label={`ContextReader film, ${tall ? 26 : 39} seconds`}
+      <dialog ref={dialog} className={tall ? 'film-dialog tall' : 'film-dialog'} aria-label="ContextReader film, 35 seconds"
         onClick={(e) => { if (e.target === dialog.current) close(); }}>
         <button type="button" className="film-close" onClick={close}>Close</button>
         {opened && (

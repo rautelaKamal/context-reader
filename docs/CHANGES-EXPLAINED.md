@@ -2481,3 +2481,34 @@ A: They're small (about 5 MB and 3 MB) and the site serves them as static
 files, so they deploy with the code and can't drift out of sync with it. Free
 hosting tiers also cap bandwidth for external video. If the files grew much
 larger, Git LFS or a separate media host would be the better choice.
+
+## Film: go back to the earlier cut, keep the text check
+
+**What changed.** The re-cut and its publish step are undone with `git revert`,
+so the film, the site button ("Watch the 35-second film"), the README lengths
+and the frame scripts are as they were before. The text check stays:
+`npm run check` still runs before every render, and the passages are still cut
+from the saved selections. The two entries above stay too, as a record of what
+was tried.
+
+**Why.** After watching both, the earlier cut was preferred. Its pace and
+opening worked better as a film than the slower, more readable version. The
+check guards correctness, not style, so it is worth keeping either way.
+
+**What breaks without it.** Nothing breaks; this is a choice of taste. Without
+the check, though, the next edit could put a line on screen that no saved
+answer contains, and nobody would notice.
+
+**Interview questions**
+
+*Q: Why use `git revert` instead of deleting the commits?*
+A: `revert` adds a new commit that undoes the old ones, so the history still
+shows what was tried and why it was dropped, and nobody who already pulled the
+branch gets a rewritten history. Deleting commits (reset, rebase) hides the
+experiment and breaks other people's copies.
+
+*Q: How do you decide between "readable" and "punchy" in a product film?*
+A: Measure both, then watch both. Numbers like words per second tell you what
+a viewer can read; they don't tell you whether the film feels good. When the
+person who owns the product prefers the faster cut, keep it and fix only the
+things that are actually wrong, such as text that does not match the product.
