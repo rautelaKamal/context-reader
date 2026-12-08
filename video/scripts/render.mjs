@@ -4,6 +4,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync } from 'node:fs';
+import { W, T } from './cuts.mjs';
 
 // Every word on screen must trace to a saved answer, or nothing renders.
 try { execFileSync(process.execPath, ['scripts/check-text.mjs'], { stdio: 'inherit' }); }
@@ -25,6 +26,7 @@ run('render', R, 'Loop', 'out/exports/loop-6s.gif', '--codec=gif', '--every-nth-
   run('still', R, 'StoreShot', `out/exports/screenshot-${name}-1280x800.png`, `--props={"n":${i + 1}}`));
 run('still', R, 'PromoMarquee', 'out/exports/promo-marquee-1400x560.png');
 run('still', R, 'PromoSmall', 'out/exports/promo-small-440x280.png');
-run('still', R, 'Film', 'out/exports/thumb-16x9-1280x720.png', '--frame=362', '--scale=0.6667');
-run('still', R, 'FilmHinglish', 'out/exports/thumb-16x9-hinglish-1280x720.png', '--frame=362', '--scale=0.6667');
-run('still', R, 'Vertical', 'out/exports/thumb-9x16-1080x1920.png', '--frame=262');
+// Thumbnails show the card two seconds into the answer, summary fully in.
+run('still', R, 'Film', 'out/exports/thumb-16x9-1280x720.png', `--frame=${W.answer + 62}`, '--scale=0.6667');
+run('still', R, 'FilmHinglish', 'out/exports/thumb-16x9-hinglish-1280x720.png', `--frame=${W.answer + 62}`, '--scale=0.6667');
+run('still', R, 'Vertical', 'out/exports/thumb-9x16-1080x1920.png', `--frame=${T.answer + 62}`);

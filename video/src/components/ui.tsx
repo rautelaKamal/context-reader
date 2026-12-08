@@ -133,7 +133,9 @@ export const Card: React.FC<{
   scrollTo?: number;
   /** Show exactly this many whole blocks in the body, the way a scroll position between sections would. */
   fitBlocks?: number;
-}> = ({ s, mode, verse, loading, summary, sections = [], reveal = [], pulses = [], pulse = 0, left = 'ContextReader', width, maxH, scrollTo = 0, fitBlocks }) => {
+  /** Scale of the chips and footer, when the text is drawn larger than the controls around it. */
+  ui?: number;
+}> = ({ s, mode, verse, loading, summary, sections = [], reveal = [], pulses = [], pulse = 0, left = 'ContextReader', width, maxH, scrollTo = 0, fitBlocks, ui = s }) => {
   const chips = CHIPS.filter(([id]) => !(verse && id === 'jargon'));
   const blocks = useRef<(HTMLElement | null)[]>([]);
   const view = useRef<HTMLDivElement>(null);
@@ -148,7 +150,8 @@ export const Card: React.FC<{
     if (m !== maxScroll) setMaxScroll(m);
   });
   const a = Math.floor(scrollTo), b = Math.min(a + 1, tops.length - 1);
-  const want = tops.length ? (tops[a] ?? 0) + ((tops[b] ?? 0) - (tops[a] ?? 0)) * (scrollTo - a) - (tops[0] ?? 0) : 0;
+  // Once scrolled, a section sits close under the chips, so most of the top padding scrolls away too.
+  const want = tops.length ? (tops[a] ?? 0) + ((tops[b] ?? 0) - (tops[a] ?? 0)) * (scrollTo - a) - (tops[0] ?? 0) + Math.min(1, scrollTo) * 9 * s : 0;
   const offset = Math.min(want, maxScroll);
   const showIn = (p: number) => ({ opacity: Math.min(1, p * 1.3), transform: `translateY(${(1 - p) * 14 * s}px)` });
   return (
@@ -158,10 +161,10 @@ export const Card: React.FC<{
       display: 'flex', flexDirection: 'column', maxHeight: maxH,
       boxShadow: `0 ${18 * s}px ${60 * s}px rgba(20,33,61,0.20), 0 ${4 * s}px ${14 * s}px rgba(20,33,61,0.08)`,
     }}>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 * s, padding: `${10 * s}px ${12 * s}px`, borderBottom: `1px solid ${C.rule}` }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 * ui, padding: `${10 * ui}px ${12 * ui}px`, borderBottom: `1px solid ${C.rule}` }}>
         {chips.map(([id, label]) => (
           <div key={id} style={{
-            fontWeight: 500, fontSize: 11.5 * s, lineHeight: 1, padding: `${5 * s}px ${9 * s}px`, borderRadius: 999,
+            fontWeight: 500, fontSize: 11.5 * ui, lineHeight: 1, padding: `${5 * ui}px ${9 * ui}px`, borderRadius: 999,
             border: `1px solid ${id === mode ? C.blue : C.rule}`, background: id === mode ? C.blue : C.chip,
             color: id === mode ? '#FFFFFF' : C.inkSoft, opacity: loading ? 0.45 : 1,
           }}>{label}</div>
@@ -196,8 +199,8 @@ export const Card: React.FC<{
       </div>
       </div>
       <div style={{
-        display: 'flex', alignItems: 'center', gap: 12 * s, padding: `${8 * s}px ${14 * s}px`,
-        borderTop: `1px solid ${C.rule}`, fontSize: 11.5 * s, color: C.inkSoft,
+        display: 'flex', alignItems: 'center', gap: 12 * ui, padding: `${8 * ui}px ${14 * ui}px`,
+        borderTop: `1px solid ${C.rule}`, fontSize: 11.5 * ui, color: C.inkSoft,
       }}>
         <span>{left}</span><span style={{ flex: 1 }} />
         <span style={{ textDecoration: 'underline' }}>Go deeper</span>

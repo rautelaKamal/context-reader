@@ -2401,3 +2401,53 @@ A: A copy can drift from the original, as the curly apostrophe showed. A
 helper that looks the words up in the saved selection can't drift: if the
 data changes and the words are gone, the build fails with a clear message
 instead of quietly showing old text.
+
+## Film: re-cut so every line can actually be read
+
+**What changed.** The 16:9 film went from 35.5 s to 38.9 s and the 9:16 film
+from 20.6 s to 26.1 s. Seven changes, all in `video/src/`:
+
+1. **New opening.** The first thing on screen is the real editorial sentence,
+   large and clear, and a yellow marker sweeps its hardest phrase ("less a
+   strategy than an apology written in advance"). Then the question: "You
+   know every word. So why is this so hard?"
+2. **Shorter "read it again" scene**, 2.2 s instead of 3.3 s. (The plan said
+   about 1.7 s, but then "And again." would show for under a second.)
+3. **Slower answer card.** The summary stays still for at least 4 s, then
+   the card scrolls to "Their position" and holds there while its yellow
+   quote pulses. The other sections scroll past. No answer text changed.
+4. **Example passages** get 2.8 s each, and "Anything." stays for over 1.2 s.
+5. **Short holds fixed.** "We never keep what you read." stays 2 s or more in
+   9:16. The "Add to Chrome" line now arrives after the name, like every
+   other line. The 9:16 end card stays complete for over 3 s.
+6. **Bigger card on phones.** In 9:16 the card fills the frame width, and its
+   body text is 2.9% of the frame height (it was 1.6%).
+7. **Captions moved in from the edge**, at least 9% of the frame from it.
+
+The music's drum entry used to land on the montage. The opening is longer now,
+so the drop moves to the answer cut in both formats. The thumbnails and review
+stills now read the cut points from `Root.tsx` (`scripts/cuts.mjs`) instead of
+pointing at fixed frame numbers.
+
+**Why.** A readability check against a library of launch films found the
+answer card moving at 12 to 26 words per second. Comfortable reading is about
+3 to 4. Captions sat 3% from the frame edge, where phone interfaces cover
+them. The card text in 9:16 was too small to read on a phone. The film was
+showing the product's best moment faster than anyone could read it.
+
+**What breaks without it.** Viewers see that a card appears but can't read
+what it says, which is the one thing the film exists to show.
+
+**Interview questions**
+
+*Q: How do you decide how long a line of text should stay on screen?*
+A: Count words and divide by a comfortable reading speed, about 3 to 4 words
+per second for short lines, then add time for the eye to find the text after
+a cut (roughly half a second). A three-word caption needs about 1.2 s; a
+40-word paragraph needs 10 s or more, so in a short film you show part of it
+and let the rest scroll past on purpose.
+
+*Q: Why read the frame numbers from Root.tsx instead of hard-coding them?*
+A: The cut points are the one source of truth. When a scene moves, every
+script that picks a frame (thumbnails, review stills) moves with it. Hard-
+coded numbers silently point at the wrong moment after the next re-cut.

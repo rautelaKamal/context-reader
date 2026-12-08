@@ -5,11 +5,11 @@ import { Lang } from './copy';
 import { Answer, AnyReading, Aha, End, Hook, Struggle, Trust } from './scenes/scenes';
 import { ExportCompositions } from './Exports';
 
-/** Scene starts in frames. At 108 BPM a bar is 66.67 frames; every cut sits on a beat. */
-export const CUTS_16x9 = { hook: 0, struggle: 100, aha: 200, answer: 300, any: 533, trust: 733, end: 900, total: 1065 };
-export const CUTS_9x16 = { hook: 0, aha: 100, answer: 200, trust: 400, end: 483, total: 617 };
+/** Scene starts in frames. At 108 BPM a beat is 16.67 frames; every cut sits on a beat. */
+export const CUTS_16x9 = { hook: 0, struggle: 133, aha: 200, answer: 300, any: 583, trust: 867, end: 1017, total: 1167 };
+export const CUTS_9x16 = { hook: 0, aha: 133, answer: 233, trust: 500, end: 633, total: 783 };
 
-/** Drums enter at frame 533 of the stretched track, which is the 16:9 cut into the montage. */
+/** Drums enter at frame 533 of the stretched track. Both cuts put them on the answer. */
 const DROP = 533;
 
 /** Music, trimmed so the drop lands on `dropAt`, with a short fade in and a 1.5s fade out. */
@@ -22,7 +22,7 @@ export const Wide: React.FC<{ lang: Lang; music?: boolean }> = ({ lang, music = 
   const c = CUTS_16x9; const p = { v: false, lang };
   return (
     <AbsoluteFill style={{ background: C.paper }}>
-      {music && <Soundtrack dropAt={c.any} total={c.total} />}
+      {music && <Soundtrack dropAt={c.answer} total={c.total} />}
       <Sequence durationInFrames={c.struggle}><Hook {...p} /></Sequence>
       <Sequence from={c.struggle} durationInFrames={c.aha - c.struggle}><Struggle {...p} /></Sequence>
       <Sequence from={c.aha} durationInFrames={c.answer - c.aha}><Aha {...p} /></Sequence>
@@ -38,7 +38,7 @@ const Tall: React.FC = () => {
   const c = CUTS_9x16; const p = { v: true, lang: 'en' as Lang };
   return (
     <AbsoluteFill style={{ background: C.paper }}>
-      <Soundtrack dropAt={c.end} total={c.total} />
+      <Soundtrack dropAt={c.answer} total={c.total} />
       <Sequence durationInFrames={c.aha}><Hook {...p} /></Sequence>
       <Sequence from={c.aha} durationInFrames={c.answer - c.aha}><Aha {...p} /></Sequence>
       <Sequence from={c.answer} durationInFrames={c.trust - c.answer}><Answer {...p} sectionsShown={2} /></Sequence>
